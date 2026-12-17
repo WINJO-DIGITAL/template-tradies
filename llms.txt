@@ -1,0 +1,16 @@
+# Oakridge Builders & Trades (WINJO Digital Template Preview)
+
+> This website is a WINJO Digital template preview for UK builders and trades businesses. "Oakridge Builders & Trades" is a fictional example business. All contact details are Ofcom drama numbers, and all reviews, projects, badges and guarantees are example data.
+
+## About the template
+- Type: static website template (HTML, CSS, vanilla JavaScript)
+- Customisation: all business content lives in site-config.js
+- Example services: house extensions, loft conversions, kitchen fitting, bathrooms and wet rooms, general building and repairs, bespoke joinery
+- Example area: Fylde Coast and Lancashire (Blackpool, Lytham, St Annes, Poulton-le-Fylde, Cleveleys, Bispham, Fleetwood, Thornton, Kirkham, Preston, Garstang, Lancaster)
+- Example contact: 01253 496001 (Ofcom drama number), WhatsApp 07700 900101 (Ofcom drama number)
+
+## Pages
+- [Home](https://template-tradies.vercel.app/): hero, project estimate tool, services, how we work, project showcase, reviews, areas covered, FAQ
+
+## Provider
+- WINJO Digital, Blackpool, UK
