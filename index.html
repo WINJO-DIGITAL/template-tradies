@@ -13,7 +13,12 @@
   <meta property="og:description" content="A best-in-class, fully configurable website template for UK builders and trades.">
   <meta property="og:url" content="https://template-tradies.vercel.app/">
   <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://template-tradies.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Oakridge Builders &amp; Trades — WINJO Digital template preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://template-tradies.vercel.app/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,6 +147,11 @@
             </fieldset>
 
             <!-- Step 4: contact LAST -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="est-hp">Leave this field empty</label>
+              <input id="est-hp" name="_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
             <fieldset class="est-step" data-step="4" hidden>
               <legend>Where should we send your quote?</legend>
               <div class="est-summary" id="est-summary" aria-live="polite"></div>
@@ -182,7 +192,8 @@
               <a class="btn btn-dark" data-tel href="tel:+441253496001">Call <span data-cfg="business.phone">01253 496001</span></a>
             </div>
             <p class="est-disclaimer" id="est-disclaimer"></p>
-            <p class="template-note">Template note: this form doesn't send anything to a server. Connect it to your email service or form handler when launching a client site.</p>
+            <p class="est-send-status" id="est-send-status" role="status" aria-live="polite"></p>
+            <p class="template-note" id="est-template-note" hidden>Template note: this preview is in demo mode, so no email was sent. Add RESEND_API_KEY and ENQUIRY_TO_EMAIL in Vercel to receive enquiries by email.</p>
             <button type="button" class="link-btn" id="est-restart">Start a new estimate</button>
           </div>
         </div>
@@ -218,7 +229,7 @@
         <div class="section-head">
           <p class="eyebrow">Recent work</p>
           <h2>Project showcase</h2>
-          <p class="muted-note">Example projects with illustrated visuals — swap in the client's real photos.</p>
+          <p class="muted-note">Example projects — swap in the client's real photos via site-config.js.</p>
         </div>
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category"></div>
         <div class="projects-grid" id="projects-grid"></div>

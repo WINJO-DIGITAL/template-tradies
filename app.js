@@ -154,7 +154,16 @@
   if (B.name) document.title = B.name + " | Extensions, Lofts, Kitchens & Bathrooms" + (B.region ? " | " + B.region : "");
 
   // Hero art
-  var ha = $("#hero-art"); if (ha) ha.innerHTML = heroArt();
+  var ha = $("#hero-art");
+  if (ha) {
+    var H = C.hero || {};
+    if (H.image) {
+      ha.removeAttribute("aria-hidden");
+      ha.innerHTML = '<img class="hero-photo" src="' + esc(H.image) + '" alt="' + esc(H.imageAlt || "") + '" width="1400" height="788" fetchpriority="high" decoding="async">';
+    } else {
+      ha.innerHTML = heroArt();
+    }
+  }
 
   // Trust badges
   var tb = $("#trust-badges");
@@ -181,7 +190,7 @@
   function renderProjects(cat) {
     var list = projects.filter(function (p) { return cat === "All" || p.category === cat; });
     grid.innerHTML = list.map(function (p) {
-      return '<figure class="project" data-category="' + esc(p.category) + '"><div class="project-visual">' + visual(p.visual, p.tone) + '</div><figcaption><h3>' + esc(p.title) + '<span class="loc">' + esc(p.location) + ' · Example</span></h3><span class="tag">' + esc(p.category) + "</span></figcaption></figure>";
+      return '<figure class="project" data-category="' + esc(p.category) + '"><div class="project-visual">' + (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || p.title) + '" loading="lazy" decoding="async">' : visual(p.visual, p.tone)) + '</div><figcaption><h3>' + esc(p.title) + '<span class="loc">' + esc(p.location) + ' · Example</span></h3><span class="tag">' + esc(p.category) + "</span></figcaption></figure>";
     }).join("");
     var st = $("#projects-status");
     if (st) st.textContent = list.length + " project" + (list.length === 1 ? "" : "s") + " shown" + (cat === "All" ? "" : " for " + cat);
@@ -369,7 +378,55 @@
       var c = $("#est-confirm");
       c.hidden = false;
       c.focus({ preventScroll: true });
+      sendEnquiry();
     });
+
+    // Send the enquiry to the serverless email endpoint (/api/enquiry).
+    function sendEnquiry() {
+      var status = $("#est-send-status");
+      var note = $("#est-template-note");
+      if (note) note.hidden = true;
+      if (status) { status.classList.remove("is-error"); status.textContent = "Sending your enquiry…"; }
+      var payload = {
+        project: state.project,
+        property: state.property,
+        scope: state.scope,
+        postcode: $("#est-postcode").value.trim(),
+        timescale: state.timescale,
+        notes: $("#est-notes").value.trim(),
+        name: $("#est-name").value.trim(),
+        phone: $("#est-phone").value.trim(),
+        email: $("#est-email").value.trim(),
+        business: B.name || "",
+        _hp: $("#est-hp") ? $("#est-hp").value : ""
+      };
+      if (!window.fetch) { failSend(); return; }
+      fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; });
+      }).then(function (res) {
+        if (!status) return;
+        if (res.ok && res.body && res.body.ok) {
+          if (res.body.mode === "demo") {
+            status.textContent = "Thanks — your summary is ready. You can also send it to us on WhatsApp or give us a call.";
+            if (note) note.hidden = false;
+          } else {
+            status.textContent = "Your enquiry has been sent. We'll be in touch soon.";
+          }
+        } else {
+          failSend();
+        }
+      }).catch(failSend);
+
+      function failSend() {
+        if (!status) return;
+        status.classList.add("is-error");
+        status.textContent = "Sorry, we couldn't send your enquiry automatically. Please use WhatsApp or call us below.";
+      }
+    }
 
     $("#est-restart").addEventListener("click", function () {
       form.reset();

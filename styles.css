@@ -265,3 +265,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--amber);outline:none}
 }
 
 .est-step legend:focus{outline:none}
+
+/* Photography */
+.hero-photo{width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;display:block;border-radius:18px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.hero-art:not([aria-hidden]){position:relative}
+.hero-art:not([aria-hidden])::after{content:"";position:absolute;left:-10px;bottom:-10px;width:90px;height:90px;border-left:4px solid var(--amber);border-bottom:4px solid var(--amber);border-radius:0 0 0 14px;pointer-events:none}
+.project-visual img{width:100%;height:100%;object-fit:cover;display:block}
+/* Honeypot (hidden from people, left for bots) */
+.hp-field{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.est-send-status{font-size:.92rem;font-weight:600;margin-top:16px}
+.est-send-status.is-error{color:#B3261E}

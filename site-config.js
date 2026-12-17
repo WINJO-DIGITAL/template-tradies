@@ -62,7 +62,9 @@ window.SITE_CONFIG = {
     headlineAccent: "Clear quotes. No surprises.",
     sub: "Extensions, loft conversions, kitchens, bathrooms and everyday repairs — planned properly, priced in writing and finished to a standard we'd be proud to put our name on.",
     primaryCta: "Start Your Project Estimate",
-    secondaryCta: "See Recent Projects"
+    secondaryCta: "See Recent Projects",
+    image: "assets/images/hero-builder-plans.jpg",
+    imageAlt: "Tradesperson marking up building plans on a workbench"
   },
 
   /* ---------- Trust badges (configurable template badges) ---------- */
@@ -110,13 +112,15 @@ window.SITE_CONFIG = {
     { title: "Sign-Off & Guarantee", desc: "We walk through the finished job with you, fix any snags, and hand over your workmanship guarantee." }
   ],
 
-  /* ---------- Project showcase (inline SVG visuals = zero broken images) ---------- */
+  /* ---------- Project showcase ----------
+     Add image + imageAlt to show a photo (paths relative to the site root).
+     Leave image out to fall back to the built-in illustrated SVG visual. */
   projectCategories: ["Extensions", "Renovations", "Joinery"],
   projects: [
     { title: "Rear Kitchen Extension", location: "Lytham", category: "Extensions", visual: "extension", tone: "brick" },
-    { title: "Dormer Loft Bedroom", location: "Poulton-le-Fylde", category: "Extensions", visual: "loft", tone: "slate" },
-    { title: "Open-Plan Kitchen Refit", location: "St Annes", category: "Renovations", visual: "kitchen", tone: "oak" },
-    { title: "Family Bathroom Renovation", location: "Blackpool", category: "Renovations", visual: "bath", tone: "tile" },
+    { title: "Dormer Loft Bedroom", location: "Poulton-le-Fylde", category: "Extensions", visual: "loft", tone: "slate", image: "assets/images/loft-conversion.jpg", imageAlt: "Converted loft living space with exposed timber beams and rooflights" },
+    { title: "Open-Plan Kitchen Refit", location: "St Annes", category: "Renovations", visual: "kitchen", tone: "oak", image: "assets/images/kitchen-renovation.jpg", imageAlt: "Bright renovated kitchen with white units, island and range cooker" },
+    { title: "Family Bathroom Renovation", location: "Blackpool", category: "Renovations", visual: "bath", tone: "tile", image: "assets/images/bathroom-renovation.jpg", imageAlt: "Renovated white bathroom with black and white tiled floor and plants" },
     { title: "Fitted Alcove Wardrobes", location: "Cleveleys", category: "Joinery", visual: "wardrobe", tone: "oak" },
     { title: "Oak Staircase & Hall", location: "Kirkham", category: "Joinery", visual: "stairs", tone: "brick" }
   ],
